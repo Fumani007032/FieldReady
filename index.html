@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FieldReady — Know where you stand. Know where you're going.</title>
+  <meta name="description" content="FieldReady helps students and working professionals assess their data engineering level, get a personalised roadmap, and discover what's trending in their industry." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-bg: #ffffff;
+      --color-bg-secondary: #f5f5f3;
+      --color-bg-info: #E6F1FB;
+      --color-text-primary: #1a1a1a;
+      --color-text-secondary: #555550;
+      --color-text-tertiary: #888780;
+      --color-border: rgba(0,0,0,0.12);
+      --color-border-hover: rgba(0,0,0,0.25);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --blue: #185FA5;
+      --blue-light: #E6F1FB;
+      --blue-dark: #0C447C;
+      --blue-darker: #042C53;
+      --green-light: #EAF3DE;
+      --green-mid: #3B6D11;
+      --green-dark: #27500A;
+      --amber-light: #FAEEDA;
+      --amber-mid: #BA7517;
+      --amber-dark: #633806;
+      --red-light: #FCEBEB;
+      --red-mid: #A32D2D;
+      --purple-light: #EEEDFE;
+      --purple-mid: #534AB7;
+      --purple-dark: #3C3489;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #1a1a1a;
+        --color-bg-secondary: #242424;
+        --color-bg-info: #0C447C;
+        --color-text-primary: #f0f0ee;
+        --color-text-secondary: #b0b0aa;
+        --color-text-tertiary: #777772;
+        --color-border: rgba(255,255,255,0.12);
+        --color-border-hover: rgba(255,255,255,0.25);
+        --blue-light: #0C447C;
+        --green-light: #27500A;
+        --amber-light: #633806;
+        --red-light: #791F1F;
+        --purple-light: #3C3489;
+      }
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--color-bg); color: var(--color-text-primary); line-height: 1.6; }
+    .page { max-width: 680px; margin: 0 auto; padding: 0 1.25rem; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* BUTTONS */
+    .btn { display: inline-block; padding: 10px 20px; font-size: 14px; font-weight: 500; cursor: pointer; border-radius: var(--radius-md); border: 1px solid var(--color-border-hover); background: var(--color-bg); color: var(--color-text-primary); transition: background 0.15s; text-align: center; font-family: inherit; }
+    .btn:hover { background: var(--color-bg-secondary); }
+    .btn-primary { background: var(--blue); color: #E6F1FB; border-color: var(--blue-dark); }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-full { width: 100%; margin-top: 1.25rem; }
+    .btn-ghost { border-color: var(--color-border); color: var(--color-text-secondary); }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; }
+    .btn-row .btn { flex: 1; }
+    .btn-nl { display: inline-block; margin-top: 0.75rem; padding: 9px 18px; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: var(--radius-md); background: var(--purple-mid); color: #EEEDFE; border: 1px solid var(--purple-dark); font-family: inherit; }
+    .btn-nl:hover { background: var(--purple-dark); }
+
+    /* TYPOGRAPHY */
+    h1 { font-size: 32px; font-weight: 600; color: var(--color-text-primary); line-height: 1.2; margin-bottom: 1rem; }
+    h1 span { color: var(--blue); }
+    h2 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.75rem; }
+    h3 { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+    p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; }
+    .muted { font-size: 13px; color: var(--color-text-tertiary); }
+    .section-label { font-size: 12px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+
+    /* BADGES */
+    .badge { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: var(--radius-md); margin-bottom: 0.75rem; font-weight: 500; }
+    .badge-junior { background: var(--blue-light); color: var(--blue-dark); }
+    .badge-intermediate { background: var(--green-light); color: var(--green-dark); }
+    .badge-senior { background: var(--purple-light); color: var(--purple-dark); }
+    .badge-finance { background: var(--amber-light); color: var(--amber-dark); }
+    .badge-banking { background: var(--blue-light); color: var(--blue-darker); }
+    .badge-insurance { background: #E1F5EE; color: #04342C; }
+    .badge-mining { background: #F1EFE8; color: #2C2C2A; }
+    .badge-hero { display: inline-block; font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 20px; background: var(--blue-light); color: var(--blue-dark); margin-bottom: 1.25rem; border: 1px solid #B5D4F4; }
+
+    /* DIVIDER */
+    .divider { height: 1px; background: var(--color-border); margin: 2rem 0; }
+
+    /* FORMS */
+    .field { margin-bottom: 1.25rem; }
+    .field label { display: block; font-size: 14px; color: var(--color-text-secondary); margin-bottom: 6px; }
+    input[type="text"], input[type="number"] { width: 100%; padding: 9px 12px; font-size: 14px; border: 1px solid var(--color-border-hover); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text-primary); font-family: inherit; outline: none; transition: border-color 0.15s; }
+    input:focus { border-color: var(--blue); }
+
+    /* LANDING */
+    .hero { padding: 3.5rem 0 2rem; text-align: center; }
+    .hero p { max-width: 480px; margin: 0 auto 2rem; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero .btn-primary { padding: 13px 30px; font-size: 15px; }
+
+    .industry-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 2rem; }
+    .ind-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1rem 0.75rem; text-align: center; }
+    .ind-card i { font-size: 22px; color: var(--color-text-secondary); display: block; margin-bottom: 6px; }
+    .ind-card h3 { font-size: 13px; margin-bottom: 2px; }
+    .ind-card p { font-size: 11px; }
+
+    .steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 2rem; }
+    .step { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--color-border); }
+    .step:last-child { border-bottom: none; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-light); color: var(--blue-dark); font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .step-content h3 { margin-bottom: 4px; }
+    .step-content p { font-size: 14px; }
+
+    .levels-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 2rem; }
+    .level-info-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1rem; }
+    .level-info-card h3 { font-size: 14px; margin: 0.5rem 0 0.25rem; }
+    .level-info-card p { font-size: 12px; line-height: 1.5; }
+
+    .audience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+    .aud-card { background: var(--color-bg-secondary); border-radius: var(--radius-lg); padding: 1.25rem; }
+    .aud-card i { font-size: 20px; color: var(--blue); margin-bottom: 8px; display: block; }
+    .aud-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .aud-card p { font-size: 13px; line-height: 1.5; }
+
+    .cta-block { background: var(--blue-light); border: 1px solid #B5D4F4; border-radius: var(--radius-lg); padding: 2rem; text-align: center; margin-bottom: 2rem; }
+    .cta-block h2 { color: var(--blue-darker); }
+    .cta-block p { color: var(--blue); font-size: 14px; margin-bottom: 1.5rem; }
+
+    .footer { text-align: center; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--color-border); margin-top: 1rem; }
+    .footer p { font-size: 12px; }
+
+    /* ASSESSMENT */
+    .assessment-screen { padding: 1.5rem 0; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary); cursor: pointer; margin-bottom: 1.5rem; background: none; border: none; font-family: inherit; }
+    .back-link:hover { color: var(--color-text-primary); }
+
+    .industry-sel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+    @media(min-width:480px){ .industry-sel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .ind-sel-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1rem; cursor: pointer; transition: border-color 0.15s; text-align: center; }
+    .ind-sel-card:hover { border-color: var(--color-border-hover); }
+    .ind-sel-card.selected { border: 2px solid var(--blue); }
+    .ind-sel-card i { font-size: 22px; color: var(--color-text-secondary); display: block; margin-bottom: 6px; }
+    .ind-sel-card h3 { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .ind-sel-card p { font-size: 11px; }
+
+    .level-sel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 1rem; }
+    .level-sel-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1rem; cursor: pointer; transition: border-color 0.15s; }
+    .level-sel-card:hover { border-color: var(--blue); }
+    .level-sel-card h3 { font-size: 15px; margin: 0.5rem 0 0.25rem; }
+    .level-sel-card p { font-size: 13px; }
+
+    /* QUIZ */
+    .progress-wrap { margin-bottom: 1.5rem; }
+    .progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .progress-bar { height: 4px; background: var(--color-bg-secondary); border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--blue); border-radius: 4px; transition: width 0.3s; }
+    .question-text { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.25rem; line-height: 1.5; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option { padding: 12px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; font-size: 14px; color: var(--color-text-primary); background: var(--color-bg); transition: border-color 0.15s, background 0.15s; line-height: 1.5; font-family: inherit; text-align: left; width: 100%; }
+    .option:hover { border-color: var(--color-border-hover); background: var(--color-bg-secondary); }
+    .option.correct { border-color: var(--green-mid); background: var(--green-light); color: var(--green-dark); }
+    .option.wrong { border-color: var(--red-mid); background: var(--red-light); color: #791F1F; }
+    .option.disabled { cursor: default; }
+
+    /* RESULTS */
+    .score-wrap { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .score-ring { position: relative; flex-shrink: 0; }
+    .score-ring svg { transform: rotate(-90deg); }
+    .score-num { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 1rem; }
+    .summary-stat { background: var(--color-bg-secondary); border-radius: var(--radius-md); padding: 1rem; text-align: center; }
+    .summary-stat .val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+    .summary-stat .lbl { font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px; }
+    .feedback-pass { background: var(--green-light); border: 1px solid #97C459; border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+    .feedback-pass h3 { color: var(--green-dark); margin-bottom: 0.25rem; }
+    .feedback-pass p { color: var(--green-mid); font-size: 14px; }
+    .feedback-mid { background: var(--blue-light); border: 1px solid #85B7EB; border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+    .feedback-mid h3 { color: var(--blue-dark); margin-bottom: 0.25rem; }
+    .feedback-mid p { color: var(--blue); font-size: 14px; }
+    .feedback-fail { background: var(--amber-light); border: 1px solid #FAC775; border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+    .feedback-fail h3 { color: var(--amber-dark); margin-bottom: 0.25rem; }
+    .feedback-fail p { color: var(--amber-mid); font-size: 14px; }
+    .next-level-banner { background: var(--purple-light); border: 2px solid var(--purple-mid); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 1rem; }
+    .next-level-banner .icon { font-size: 22px; color: var(--purple-dark); flex-shrink: 0; margin-top: 2px; }
+    .next-level-banner h3 { color: var(--purple-dark); margin-bottom: 0.25rem; }
+    .next-level-banner p { color: var(--purple-mid); font-size: 14px; }
+    .card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+    .skill-list { list-style: none; margin-top: 0.75rem; }
+    .skill-list li { font-size: 14px; color: var(--color-text-secondary); padding: 7px 0; border-bottom: 1px solid var(--color-border); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+    .skill-list li:last-child { border-bottom: none; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: 6px; }
+    .print-summary { background: var(--color-bg-secondary); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+    .print-summary h3 { margin-bottom: 0.75rem; }
+    .print-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--color-border); }
+    .print-row:last-child { border-bottom: none; }
+    .print-row span:first-child { color: var(--color-text-secondary); }
+    .print-row span:last-child { font-weight: 500; }
+    .retake-note { font-size: 12px; color: var(--color-text-tertiary); text-align: center; margin-top: 0.5rem; }
+
+    /* TRENDS */
+    .trend-item { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 8px; }
+    .trend-item h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .trend-item p { font-size: 13px; line-height: 1.5; }
+    .loading-pulse { display: flex; align-items: center; gap: 8px; padding: 1rem 0; color: var(--color-text-tertiary); font-size: 14px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); animation: pulse 1.2s ease-in-out infinite; }
+    .pulse-dot:nth-child(2) { animation-delay: 0.2s; }
+    .pulse-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LANDING -->
+  <div class="screen active" id="screen-landing">
+    <div class="hero">
+      <div class="badge-hero"><i class="ti ti-map-pin" style="margin-right:4px;font-size:11px"></i>For data engineers in Africa and beyond</div>
+      <h1>Know where you stand.<br><span>Know where you're going.</span></h1>
+      <p>FieldReady helps students and working professionals assess their data engineering level, get a personalised roadmap, and discover what's trending in their industry.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="show('screen-onboard')">Start your assessment</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('how-anchor').scrollIntoView({behavior:'smooth'})">How it works</button>
+      </div>
+    </div>
+
+    <div class="industry-strip">
+      <div class="ind-card"><i class="ti ti-chart-line"></i><h3>Finance</h3><p>Transactions &amp; compliance</p></div>
+      <div class="ind-card"><i class="ti ti-building-bank"></i><h3>Banking</h3><p>Credit, risk &amp; AML</p></div>
+      <div class="ind-card"><i class="ti ti-shield-check"></i><h3>Insurance</h3><p>Claims &amp; actuarial</p></div>
+      <div class="ind-card"><i class="ti ti-pick"></i><h3>Mining</h3><p>Operational &amp; sensor data</p></div>
+    </div>
+
+    <div class="divider" id="how-anchor"></div>
+
+    <p class="section-label">How it works</p>
+    <h2>Three steps to clarity</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><h3>Tell us about yourself</h3><p>Enter your age, years of experience, and current role. This helps us personalise your results and give you the most relevant advice for where you are right now.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><h3>Choose your industry and level</h3><p>Pick the industry you work in or want to enter — finance, banking, insurance, or mining. Then choose junior, intermediate, or senior. Each assessment draws 5 randomised questions from a pool of 10, so every retake is fresh.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><h3>Get your roadmap</h3><p>See your score, understand exactly what you got wrong, and receive a personalised list of what to focus on next. Ready to level up? Get nudged to the next assessment. Not quite there? Get clear guidance on what to fix first.</p></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-label">Three levels</p>
+    <h2 style="margin-bottom:0.75rem">From your first pipeline to leading architecture</h2>
+    <p style="margin-bottom:1.25rem">FieldReady assesses you across three progressive levels, each with industry-specific questions that reflect what you actually encounter on the job.</p>
+    <div class="levels-grid">
+      <div class="level-info-card"><span class="badge badge-junior">Junior</span><h3>Junior engineer</h3><p>SQL fundamentals, ETL basics, core tools, and foundational visualisation</p></div>
+      <div class="level-info-card"><span class="badge badge-intermediate">Intermediate</span><h3>Mid-level engineer</h3><p>Advanced SQL, cloud pipelines, data modeling, and performance tuning</p></div>
+      <div class="level-info-card"><span class="badge badge-senior">Senior</span><h3>Senior engineer</h3><p>Warehouse architecture, regulatory compliance, optimization, and lifecycle management</p></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-label">Who it's for</p>
+    <h2 style="margin-bottom:1rem">Built for students and professionals alike</h2>
+    <div class="audience-grid">
+      <div class="aud-card"><i class="ti ti-school"></i><h3>Students</h3><p>Find out if you're job-ready and exactly what to learn before your first data engineering role.</p></div>
+      <div class="aud-card"><i class="ti ti-briefcase"></i><h3>Professionals</h3><p>Validate your current level, identify blind spots, and get a clear path to the next step in your career.</p></div>
+      <div class="aud-card"><i class="ti ti-users"></i><h3>Team leads</h3><p>Use FieldReady to understand where your team members stand and what training they actually need.</p></div>
+      <div class="aud-card"><i class="ti ti-refresh"></i><h3>Career changers</h3><p>Moving into data engineering from another field? Find out where to start and what you need to build.</p></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="cta-block">
+      <h2>Ready to find out where you stand?</h2>
+      <p>Free, no login required. Takes less than 5 minutes.<br>Questions are randomised so every retake gives you something new.</p>
+      <button class="btn btn-primary" onclick="show('screen-onboard')">Start your assessment</button>
+    </div>
+
+    <div class="footer">
+      <p>FieldReady &mdash; built for data engineers, by people who understand the field.</p>
+    </div>
+  </div>
+
+  <!-- ONBOARD -->
+  <div class="screen" id="screen-onboard">
+    <div class="assessment-screen">
+      <button class="back-link" onclick="show('screen-landing')"><i class="ti ti-arrow-left"></i> Back</button>
+      <h2 style="margin-bottom:0.25rem">Let's get started</h2>
+      <p class="muted" style="margin-bottom:1.5rem">A few quick details so we can personalise your results.</p>
+      <div class="field"><label>Your name</label><input type="text" id="inp-name" placeholder="e.g. Thabo" /></div>
+      <div class="field"><label>Your age</label><input type="number" id="inp-age" placeholder="e.g. 28" min="16" max="70" /></div>
+      <div class="field"><label>Years of experience in data</label><input type="number" id="inp-exp" placeholder="e.g. 2" min="0" max="40" step="0.5" /></div>
+      <div class="field"><label>Current role (optional)</label><input type="text" id="inp-role" placeholder="e.g. data analyst" /></div>
+      <button class="btn btn-primary btn-full" onclick="goIndustry()">Choose my industry</button>
+    </div>
+  </div>
+
+  <!-- INDUSTRY -->
+  <div class="screen" id="screen-industry">
+    <div class="assessment-screen">
+      <button class="back-link" onclick="show('screen-onboard')"><i class="ti ti-arrow-left"></i> Back</button>
+      <p class="muted" id="industry-greeting" style="margin-bottom:1rem"></p>
+      <h2 style="margin-bottom:1rem">Choose your industry</h2>
+      <div class="industry-sel-grid">
+        <div class="ind-sel-card" onclick="selectIndustry('finance',this)"><i class="ti ti-chart-line"></i><h3>Finance</h3><p>Transactions &amp; compliance</p></div>
+        <div class="ind-sel-card" onclick="selectIndustry('banking',this)"><i class="ti ti-building-bank"></i><h3>Banking</h3><p>Credit, risk &amp; AML</p></div>
+        <div class="ind-sel-card" onclick="selectIndustry('insurance',this)"><i class="ti ti-shield-check"></i><h3>Insurance</h3><p>Claims &amp; actuarial</p></div>
+        <div class="ind-sel-card" onclick="selectIndustry('mining',this)"><i class="ti ti-pick"></i><h3>Mining</h3><p>Operational &amp; sensor data</p></div>
+      </div>
+      <div id="level-section" style="display:none">
+        <div class="divider" style="margin:1rem 0"></div>
+        <h2 id="level-heading" style="margin-bottom:1rem">Choose your level</h2>
+        <div class="level-sel-grid">
+          <div class="level-sel-card" onclick="startQuiz('junior')"><span class="badge badge-junior">Junior</span><h3>Junior engineer</h3><p>Fundamentals, basic pipelines, core tools</p></div>
+          <div class="level-sel-card" onclick="startQuiz('intermediate')"><span class="badge badge-intermediate">Intermediate</span><h3>Mid-level engineer</h3><p>Advanced SQL, cloud, data modeling</p></div>
+          <div class="level-sel-card" onclick="startQuiz('senior')"><span class="badge badge-senior">Senior engineer</span><h3>Senior engineer</h3><p>Architecture, optimization, lifecycle</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="assessment-screen">
+      <span class="badge" id="quiz-badge"></span>
+      <div class="progress-wrap">
+        <div class="progress-label"><span class="muted" id="q-num"></span><span class="muted" id="q-score-live"></span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <p class="question-text" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <button class="btn btn-primary btn-full" id="next-btn" style="display:none" onclick="nextQ()">Next question</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="assessment-screen">
+      <h2>Your results</h2>
+      <div class="score-wrap">
+        <div class="score-ring">
+          <svg width="90" height="90" viewBox="0 0 90 90">
+            <circle cx="45" cy="45" r="38" fill="none" stroke="#e5e5e3" stroke-width="7"/>
+            <circle cx="45" cy="45" r="38" fill="none" stroke="#185FA5" stroke-width="7" stroke-linecap="round" id="score-arc" stroke-dasharray="0 239"/>
+          </svg>
+          <div class="score-num" id="score-num">0/5</div>
+        </div>
+        <div class="score-meta"><h3 id="score-title"></h3><p class="muted" id="score-subtitle"></p></div>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-stat"><div class="val" id="stat-score"></div><div class="lbl">Score</div></div>
+        <div class="summary-stat"><div class="val" id="stat-pct"></div><div class="lbl">Percentage</div></div>
+        <div class="summary-stat"><div class="val" id="stat-level"></div><div class="lbl">Level</div></div>
+      </div>
+      <div id="feedback-block"></div>
+      <div id="next-level-block"></div>
+      <div class="card"><h3 style="margin-bottom:0.75rem">Focus areas</h3><ul class="skill-list" id="skill-list"></ul></div>
+      <div class="print-summary"><h3>Session summary</h3><div id="print-rows"></div></div>
+      <div class="btn-row">
+        <button class="btn" onclick="show('screen-industry')">Try another level</button>
+        <button class="btn" onclick="showTrends()"><i class="ti ti-trending-up" style="margin-right:4px"></i>Trends</button>
+        <button class="btn btn-primary" onclick="askAdvice()">Get advice</button>
+      </div>
+      <p class="retake-note">Questions are randomised — retake anytime for a fresh set</p>
+    </div>
+  </div>
+
+  <!-- TRENDS -->
+  <div class="screen" id="screen-trends">
+    <div class="assessment-screen">
+      <button class="back-link" onclick="show('screen-results')"><i class="ti ti-arrow-left"></i> Back to results</button>
+      <span class="badge" id="trends-badge"></span>
+      <h2>Trending tools &amp; skills</h2>
+      <p style="margin-bottom:1rem;font-size:14px">What teams in your industry are adopting right now.</p>
+      <div id="trends-content"></div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button class="btn" onclick="show('screen-industry')">Try another level</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ALL_QS={finance:{junior:[{text:"Which query returns the highest transaction amount from a transactions table?",options:["SELECT MAX(amount) FROM transactions","SELECT TOP(amount) FROM transactions","SELECT HIGHEST(amount) FROM transactions","SELECT amount FROM transactions ORDER BY amount"],correct:0,topic:"SQL aggregation — MAX"},{text:"How do you count the total number of transactions per product type?",options:["SELECT product_type, SUM(*) FROM transactions","SELECT product_type, COUNT(*) FROM transactions GROUP BY product_type","SELECT COUNT(*) FROM transactions WHERE product_type","SELECT product_type FROM transactions COUNT(*)"],correct:1,topic:"SQL GROUP BY and COUNT"},{text:"Which query correctly sums all transaction amounts for product type 'Savings'?",options:["SELECT SUM(amount) FROM transactions GROUP BY product_type='Savings'","SELECT TOTAL(amount) FROM transactions WHERE product_type='Savings'","SELECT SUM(amount) FROM transactions WHERE product_type='Savings'","SELECT amount FROM transactions TOTAL WHERE product_type='Savings'"],correct:2,topic:"SQL WHERE and SUM"},{text:"Which query filters transactions to show only amounts above R10,000?",options:["SELECT * FROM transactions HAVING amount > 10000","SELECT * FROM transactions WHERE amount > 10000","SELECT * FROM transactions FILTER amount > 10000","SELECT * FROM transactions BETWEEN amount AND 10000"],correct:1,topic:"SQL filtering with WHERE"},{text:"A finance manager wants to track monthly transaction totals over 12 months. Which Power BI chart is most appropriate?",options:["Pie chart","Scatter chart","Line chart — shows trends over time","Treemap"],correct:2,topic:"Power BI chart selection"},{text:"What does AVG() do in SQL?",options:["Returns the most common value","Returns the middle value","Calculates the arithmetic mean of a column","Rounds a number"],correct:2,topic:"SQL aggregation — AVG"},{text:"You need all transactions where product_type is 'Loan' or 'Savings'. Which clause is correct?",options:["WHERE product_type = 'Loan' AND product_type = 'Savings'","WHERE product_type IN ('Loan','Savings')","WHERE product_type CONTAINS ('Loan','Savings')","HAVING product_type IN ('Loan','Savings')"],correct:1,topic:"SQL IN clause"},{text:"What is the main purpose of SSIS?",options:["To visualise data in dashboards","To build and run ETL pipelines between data sources","To write complex SQL queries","To manage user permissions"],correct:1,topic:"SSIS fundamentals"},{text:"In Power BI, which chart best compares transaction volumes across 5 product categories?",options:["Line chart","Pie chart","Bar or column chart","Scatter chart"],correct:2,topic:"Power BI — bar vs line"},{text:"What does ETL stand for?",options:["Extract, Transform, Load","Export, Transfer, Link","Evaluate, Test, Launch","Extract, Test, Load"],correct:0,topic:"ETL fundamentals"}],intermediate:[{text:"You need a running total of transaction amounts ordered by date. Which SQL approach is correct?",options:["GROUP BY with SUM","SUM() as a window function with OVER(ORDER BY date)","SUBQUERY with MAX()","UNION ALL with cumulative filter"],correct:1,topic:"SQL window functions"},{text:"In a finance data model, what relationship best describes Customers to Accounts?",options:["Many-to-many","One-to-one","One-to-many — one customer can have multiple accounts","No relationship needed"],correct:2,topic:"Data modeling relationships"},{text:"In ADF, what does a Linked Service define?",options:["Transformation logic","Connection to a data source or destination","When your pipeline runs","Temporary storage"],correct:1,topic:"ADF — Linked Services"},{text:"A Power BI report is slow due to millions of raw rows. What is the best fix?",options:["Upgrade the license","Use a DAX measure instead of a calculated column","Reduce visuals only","Export to Excel"],correct:1,topic:"Power BI performance — measures"},{text:"In a finance data warehouse, what do foreign keys in the fact table link to?",options:["Other fact tables","Raw staging tables","Dimension tables like Date, Customer, Product","ADF pipelines"],correct:2,topic:"Data warehouse — fact and dimension tables"},{text:"Which window function assigns a unique sequential number to each row within a partition?",options:["RANK()","DENSE_RANK()","ROW_NUMBER()","COUNT() OVER()"],correct:2,topic:"SQL — ROW_NUMBER"},{text:"What is the purpose of a surrogate key in a dimension table?",options:["Store the original source system ID","Provide a unique system-generated identifier independent of source systems","Link two fact tables together","Encrypt sensitive data"],correct:1,topic:"Data warehouse — surrogate keys"},{text:"What does SCD Type 2 mean?",options:["Delete and replace old records","Keep full history by adding new rows with validity dates","Store only the most recent version","Archive changed records to backup"],correct:1,topic:"Slowly Changing Dimensions — Type 2"},{text:"In ADF, what is a Pipeline?",options:["A connection string","A logical grouping of activities that perform a unit of work","A type of dataset","A scheduled trigger"],correct:1,topic:"ADF — Pipeline concepts"},{text:"What is the difference between a measure and a calculated column in Power BI?",options:["No difference","A measure is calculated at query time; a calculated column is stored in the model","A calculated column is faster for large datasets","Measures can only use SUM and COUNT"],correct:1,topic:"Power BI — measures vs calculated columns"}],senior:[{text:"What is the correct purpose of Dev, UAT, and Prod layers?",options:["Dev stores raw data, UAT stores reports, Prod stores backups","Dev is for development and testing, UAT validates before release, Prod serves end users","All three serve same users with different access","Dev and UAT are only used during initial setup"],correct:1,topic:"Dev / UAT / Prod lifecycle"},{text:"A date-filtered reporting query is slow. Which indexing strategy helps most?",options:["Clustered index on transaction_id","Non-clustered index on transaction_date used in WHERE clauses","Remove all indexes","Full-text index on amount"],correct:1,topic:"SQL indexing and optimization"},{text:"You need an ADF pipeline to run only after upstream pipelines complete. Which feature handles this?",options:["Linked Service dependencies","Tumbling window trigger with pipeline dependency configuration","Dataset partitioning","Integration Runtime scheduling"],correct:1,topic:"ADF pipeline orchestration"},{text:"What is the primary purpose of the staging layer?",options:["Store final reporting data","Serve as a backup","Land raw source data before transformation and validation","Host Power BI datasets"],correct:2,topic:"Data warehouse — staging layer"},{text:"A CFO dashboard lags with 50+ visuals. What is the most effective fix?",options:["Split visuals across pages and use aggregated summary tables","Switch to Excel","Add more RAM","Reduce colors"],correct:0,topic:"Power BI architecture"},{text:"What is the Medallion Architecture?",options:["A security framework","A layered pattern: Bronze (raw), Silver (cleaned), Gold (aggregated)","A billing model","A type of Integration Runtime"],correct:1,topic:"Medallion architecture"},{text:"What is a conformed dimension?",options:["A dimension used in only one fact table","A dimension shared consistently across multiple fact tables","A dimension storing historical records only","A temporary staging dimension"],correct:1,topic:"Data warehouse — conformed dimensions"},{text:"What is query plan analysis used for?",options:["Monitor user logins","Understand how SQL Server executes a query and identify bottlenecks","Schedule backups","Enforce row-level security"],correct:1,topic:"SQL Server — query plan analysis"},{text:"What is the purpose of a Self-Hosted Integration Runtime in ADF?",options:["Run ADF in serverless cloud","Connect ADF to on-premises or private network data sources securely","Monitor pipeline logs","Store pipeline metadata"],correct:1,topic:"ADF — Self-Hosted Integration Runtime"},{text:"A fact table has 500 million rows and queries are slow even with indexes. What should a senior engineer consider?",options:["Add more non-clustered indexes to every column","Implement table partitioning by date for partition elimination","Switch to Excel","Increase server RAM"],correct:1,topic:"SQL Server — table partitioning"}]},banking:{junior:[{text:"A retail bank has a customers table and a loans table. Which SQL query counts how many loans each customer has?",options:["SELECT customer_id, SUM(loan_id) FROM loans GROUP BY customer_id","SELECT customer_id, COUNT(loan_id) FROM loans GROUP BY customer_id","SELECT COUNT(*) FROM customers JOIN loans","SELECT customer_id FROM loans COUNT(*)"],correct:1,topic:"SQL COUNT with GROUP BY — banking"},{text:"What does KYC stand for in banking data?",options:["Know Your Customer","Keep Your Credentials","Key Year Compliance","Know Your Credit"],correct:0,topic:"Banking domain — KYC"},{text:"A bank needs to find all accounts with a balance below R500. Which SQL is correct?",options:["SELECT * FROM accounts WHERE balance < 500","SELECT * FROM accounts HAVING balance < 500","SELECT * FROM accounts FILTER balance < 500","SELECT * FROM accounts BETWEEN balance AND 500"],correct:0,topic:"SQL WHERE filtering — banking"},{text:"What is the purpose of a credit score in banking data?",options:["To track how many products a customer holds","To measure a customer's likelihood of repaying debt","To store a customer's transaction history","To calculate monthly interest earned"],correct:1,topic:"Banking domain — credit scoring"},{text:"Which Power BI chart best shows a bank's monthly loan disbursements over a year?",options:["Pie chart","Scatter chart","Line chart — shows trends over time","Treemap"],correct:2,topic:"Power BI — banking trend chart"},{text:"In banking, what is a non-performing loan (NPL)?",options:["A loan that has been fully repaid","A loan where repayments are overdue by 90 days or more","A loan with a fixed interest rate","A loan issued to a government entity"],correct:1,topic:"Banking domain — NPL"},{text:"What does a transaction ledger table typically store in a banking data model?",options:["Customer personal details only","A record of every debit and credit movement on an account","The bank's employee salary data","Daily interest rate changes"],correct:1,topic:"Banking data modeling — ledger"},{text:"In SQL, how would you find the total loan amount per branch?",options:["SELECT branch_id, MAX(loan_amount) FROM loans","SELECT branch_id, SUM(loan_amount) FROM loans GROUP BY branch_id","SELECT branch_id FROM loans SUM(loan_amount)","SELECT SUM(loan_amount) FROM loans WHERE branch_id"],correct:1,topic:"SQL SUM and GROUP BY — banking"},{text:"What type of data does an ATM transaction feed typically contain?",options:["Customer credit scores","Transaction timestamp, account number, amount, ATM location","Branch employee records","Loan repayment schedules"],correct:1,topic:"Banking data — ATM feeds"},{text:"What does AML stand for in banking compliance?",options:["Asset Management Lifecycle","Anti-Money Laundering","Automated Monthly Ledger","Account Monitoring Log"],correct:1,topic:"Banking domain — AML compliance"}],intermediate:[{text:"A bank needs to flag accounts with more than 3 failed login attempts in a single day. Which SQL approach is best?",options:["Use a subquery with MAX()","Use COUNT() with GROUP BY account_id and HAVING COUNT(*) > 3","Use WHERE failed_attempts > 3 directly on the accounts table","Use a UNION ALL of three separate queries"],correct:1,topic:"SQL HAVING clause — banking fraud detection"},{text:"In a banking data warehouse, what does a customer dimension typically contain?",options:["Transaction amounts and dates","Customer attributes: name, ID number, segment, branch, join date","Daily interest rates","Loan repayment schedules"],correct:1,topic:"Banking data warehouse — customer dimension"},{text:"What is Basel III in banking data engineering?",options:["A Microsoft Azure service for banking workloads","An international regulatory framework requiring banks to report capital adequacy, liquidity, and leverage data","A Power BI template for banking dashboards","A SQL Server compliance feature"],correct:1,topic:"Banking domain — Basel III regulatory reporting"},{text:"A bank's credit risk pipeline needs to calculate each customer's average monthly spend over the last 6 months. Which SQL feature is most appropriate?",options:["A basic GROUP BY query","A window function with a sliding frame: AVG(amount) OVER(PARTITION BY customer_id ORDER BY month ROWS BETWEEN 5 PRECEDING AND CURRENT ROW)","A UNION ALL of 6 monthly queries","A subquery with MAX()"],correct:1,topic:"SQL sliding window — credit risk"},{text:"What is the purpose of a data lineage tool in a banking environment?",options:["To visualise dashboard performance","To track where data originates, how it transforms, and where it ends up across pipelines","To manage database user permissions","To schedule ADF pipeline runs"],correct:1,topic:"Data lineage — banking compliance"},{text:"In banking, what is the difference between a current account and a savings account from a data modeling perspective?",options:["They are identical","They share a common account structure but have different product attributes — best modeled using a supertype/subtype pattern","Current accounts require no data storage","Savings accounts are only relevant to retail banking"],correct:1,topic:"Banking data modeling — account types"},{text:"A bank's ADF pipeline ingests daily transaction files from 50 branches. What is the best design to handle failures gracefully?",options:["Run all 50 files in a single sequential pipeline activity","Use a ForEach loop activity in ADF with error handling and retry logic per file","Manually rerun failed files each morning","Load all files into one staging table without error logging"],correct:1,topic:"ADF — ForEach and error handling"},{text:"What is a stress test dataset in banking data engineering?",options:["A dataset used to test database server load only","A dataset simulating adverse economic scenarios to assess portfolio risk under extreme conditions","A backup of production data for disaster recovery","A sample of 100 customer records for UAT testing"],correct:1,topic:"Banking domain — stress testing data"},{text:"In Power BI for banking, what is the best way to show loan default rates by customer segment over time?",options:["A pie chart with one slice per segment","A line chart with one line per segment showing default rate % over months","A single KPI card","A treemap of all customers"],correct:1,topic:"Power BI — banking segmentation analysis"},{text:"What does idempotency mean in a banking data pipeline?",options:["The pipeline runs faster each time it executes","Running the pipeline multiple times with the same input produces the same result without duplicating data","The pipeline automatically scales based on data volume","The pipeline sends alerts when it fails"],correct:1,topic:"Pipeline design — idempotency"}],senior:[{text:"A bank needs to implement real-time fraud detection. Which architecture is most appropriate?",options:["Batch ETL running nightly from flat files","Event streaming using Azure Event Hubs or Kafka feeding a real-time scoring model","A scheduled Power BI refresh every 30 minutes","A daily Excel export from SQL Server"],correct:1,topic:"Banking architecture — real-time fraud detection"},{text:"What is the role of a data vault in a banking data warehouse?",options:["A secure folder for storing encrypted backups","A modeling methodology using Hubs, Links, and Satellites to provide historical tracking and auditability","A Power BI workspace with restricted access","A type of ADF trigger for secure pipelines"],correct:1,topic:"Banking data warehouse — Data Vault modeling"},{text:"A bank's regulatory team needs BCBS 239 compliance. What does this require?",options:["Faster Power BI dashboards","Accurate, consistent, and timely risk data aggregation with full data lineage and governance","More storage capacity in Azure","Automated SQL query optimization"],correct:1,topic:"Banking regulation — BCBS 239"},{text:"How should a senior engineer handle PII in a loan origination data pipeline?",options:["Store all PII in plain text in the fact table","Mask or encrypt PII at ingestion, store only tokenised references in fact tables, and restrict access to dimension tables containing PII","Delete PII after ingestion to save storage","Store PII only in Power BI dashboards"],correct:1,topic:"Banking data governance — PII handling"},{text:"What is partition pruning in the context of a large banking transaction table?",options:["Deleting old partitions to free up storage","The query optimizer skipping irrelevant partitions when a WHERE clause matches the partition key, improving query speed","A method for archiving cold data","A Power BI technique for filtering large datasets"],correct:1,topic:"SQL Server — partition pruning"},{text:"A bank's data warehouse needs to support both OLTP and OLAP workloads. What architectural approach handles this best?",options:["Run all workloads on the same SQL Server instance","Use Azure Synapse Analytics to separate OLTP ingestion from OLAP analytical workloads","Use Power BI Premium to handle OLTP queries","Use a single flat file extract for all reporting"],correct:1,topic:"Banking architecture — OLTP vs OLAP separation"},{text:"What is a slowly changing dimension Type 6 (SCD6)?",options:["A dimension that never changes","A hybrid approach combining SCD1, SCD2, and SCD3 to track current, previous, and full history of changes","A dimension updated only on public holidays","A dimension partitioned by year"],correct:1,topic:"Data warehouse — SCD Type 6"},{text:"A bank's nightly batch pipeline takes 8 hours and the SLA is 6 hours. What should a senior engineer investigate first?",options:["Add more Power BI visuals","Profile the pipeline to identify bottlenecks: long-running SQL queries, unindexed joins, or sequential activities that could run in parallel","Increase the ADF trigger frequency","Archive all data older than 1 year"],correct:1,topic:"Banking pipeline — SLA and performance tuning"},{text:"What is the purpose of a reconciliation process in a banking data pipeline?",options:["To visualise data in Power BI","To verify that total amounts and record counts in the target match the source after each load","To schedule pipeline runs","To encrypt sensitive customer data"],correct:1,topic:"Banking data quality — reconciliation"},{text:"In a banking data lake, what is the difference between the raw zone and the curated zone?",options:["There is no difference","The raw zone stores data exactly as received from source systems; the curated zone stores cleaned, validated, and transformed data ready for consumption","The raw zone is for Power BI only","The curated zone stores backups of raw data"],correct:1,topic:"Banking data lake — raw vs curated zones"}]},insurance:{junior:[{text:"An insurance company has a policies table. Which query finds the highest premium?",options:["SELECT MAX(premium_amount) FROM policies","SELECT TOP(premium_amount) FROM policies","SELECT HIGHEST(premium_amount) FROM policies","SELECT premium_amount FROM policies ORDER BY premium_amount"],correct:0,topic:"SQL aggregation — MAX (insurance)"},{text:"What is a premium in insurance data terminology?",options:["The amount paid out when a claim is approved","The regular payment a policyholder makes to maintain cover","The excess amount a customer pays on a claim","The total value of all policies in force"],correct:1,topic:"Insurance domain — premium"},{text:"Which query counts the total number of claims per policy type?",options:["SELECT policy_type, SUM(*) FROM claims","SELECT policy_type, COUNT(*) FROM claims GROUP BY policy_type","SELECT COUNT(*) FROM claims WHERE policy_type","SELECT policy_type FROM claims COUNT(*)"],correct:1,topic:"SQL COUNT with GROUP BY — insurance"},{text:"What is a claim in short-term insurance?",options:["A request by a policyholder for compensation following a covered loss or event","A type of premium payment plan","A monthly report sent to the regulator","A discount offered to long-term customers"],correct:0,topic:"Insurance domain — claims"},{text:"Which Power BI chart best shows the number of claims per month over a year?",options:["Pie chart","Scatter chart","Line chart — shows trends over time","Treemap"],correct:2,topic:"Power BI — insurance claims trend"},{text:"What does excess mean in an insurance policy?",options:["The maximum amount the insurer will pay","The amount the policyholder must pay first before the insurer covers the rest","A bonus paid for not claiming","The total annual premium amount"],correct:1,topic:"Insurance domain — excess"},{text:"In SQL, how would you find the total premium collected per policy type?",options:["SELECT policy_type, MAX(premium_amount) FROM policies","SELECT policy_type, SUM(premium_amount) FROM policies GROUP BY policy_type","SELECT policy_type FROM policies SUM(premium_amount)","SELECT SUM(premium_amount) FROM policies WHERE policy_type"],correct:1,topic:"SQL SUM and GROUP BY — insurance"},{text:"What type of data does a claims feed typically contain?",options:["Customer credit scores","Claim ID, policy ID, claim date, claim amount, status","Branch employee records","Premium payment schedules only"],correct:1,topic:"Insurance data — claims feed"},{text:"What does FNOL stand for in insurance?",options:["Final Notice of Liability","First Notification of Loss","Full No-fault Order Limit","Financial Note on Losses"],correct:1,topic:"Insurance domain — FNOL"},{text:"A Power BI dashboard shows claim amounts by region. Which chart type is most appropriate?",options:["Line chart","Pie chart","Bar chart — compares values across categories","Scatter chart"],correct:2,topic:"Power BI — insurance regional comparison"}],intermediate:[{text:"An insurer needs to calculate the claim loss ratio per policy type. Which SQL approach is best?",options:["A basic WHERE clause","SELECT policy_type, SUM(claim_amount)*1.0/SUM(premium_amount) AS loss_ratio FROM policies p JOIN claims c ON p.policy_id=c.policy_id GROUP BY policy_type","A UNION ALL of two queries","SELECT MAX(claim_amount) FROM claims"],correct:1,topic:"SQL — loss ratio calculation"},{text:"In an insurance data warehouse, what does a policy dimension typically contain?",options:["All claim amounts and dates","Policy attributes: policy number, type, start date, end date, coverage amount, product code","Daily premium rate changes only","Actuarial risk models"],correct:1,topic:"Insurance data warehouse — policy dimension"},{text:"What is reinsurance data in an insurance data engineering context?",options:["Data about insurance policies sold to retail customers","Data about risk transfer arrangements where an insurer passes a portion of risk to another insurer","Data about employee health insurance benefits","Data stored in a separate backup system"],correct:1,topic:"Insurance domain — reinsurance data"},{text:"An insurance pipeline needs to calculate each policyholder's cumulative claims over their policy lifetime. Which SQL feature is best?",options:["A basic GROUP BY","SUM(claim_amount) OVER(PARTITION BY policy_id ORDER BY claim_date) as running_total","A subquery with MAX()","A UNION ALL of yearly queries"],correct:1,topic:"SQL window functions — cumulative claims"},{text:"What is the purpose of an actuarial data model in insurance?",options:["To visualise claims dashboards in Power BI","To provide structured data for statistical analysis of risk, mortality, and pricing","To manage pipeline schedules in ADF","To store customer contact information"],correct:1,topic:"Insurance domain — actuarial data modeling"},{text:"In insurance, what is a bordereaux?",options:["A French term for a Power BI dashboard","A detailed data file submitted to reinsurers listing individual risks or claims covered under a reinsurance contract","A type of SQL stored procedure","A staging table in the data warehouse"],correct:1,topic:"Insurance domain — bordereaux"},{text:"Which chart best compares claim counts across peril types in Power BI?",options:["Line chart","Pie chart","Bar chart — compares values across categories","Scatter chart"],correct:2,topic:"Power BI — insurance peril analysis"},{text:"What is the difference between earned premium and written premium?",options:["They are the same thing","Written premium is the total premium on policies issued in a period; earned premium is the portion that relates to cover already provided","Earned premium is always higher than written premium","Written premium is only used for reinsurance reporting"],correct:1,topic:"Insurance domain — earned vs written premium"},{text:"An insurer's ADF pipeline loads daily claims data. How should it handle duplicate claim records?",options:["Load all records including duplicates","Use a MERGE statement or deduplication logic in the transformation layer before loading to the target","Delete all claims older than 30 days","Use a UNION ALL to combine duplicate records"],correct:1,topic:"ADF pipeline — deduplication logic"},{text:"What is IBNR in insurance?",options:["Insured Business Net Revenue","Incurred But Not Reported — claims that have occurred but not yet been reported to the insurer, requiring actuarial estimation","International Banking and Reinsurance","Index of Business Net Risk"],correct:1,topic:"Insurance domain — IBNR"}],senior:[{text:"An insurer needs to build a real-time claims fraud detection system. What architecture should a senior data engineer design?",options:["Nightly batch ETL from flat files","Event streaming via Azure Event Hubs feeding a real-time scoring model with results written back to the claims system","A scheduled Power BI refresh every hour","A SQL Server trigger on the claims table"],correct:1,topic:"Insurance architecture — real-time fraud detection"},{text:"What is a data model for a long-term insurance product like life cover?",options:["Identical to a short-term insurance model","Long-term insurance requires modeling policyholder lifecycle events: inception, premium changes, partial surrenders, lapses, maturity, and claims — often using SCD Type 2","Long-term insurance data is too complex to model in SQL Server","Long-term insurance only needs a single flat table"],correct:1,topic:"Insurance data modeling — long-term lifecycle"},{text:"A senior engineer is designing a regulatory reporting pipeline for IFRS 17. What does IFRS 17 require?",options:["Faster Power BI dashboards","A new accounting standard requiring insurers to measure insurance contracts at current value with granular data on contract groupings, coverage periods, and liability estimates","More storage in Azure Data Lake","Automated SQL query optimization"],correct:1,topic:"Insurance regulation — IFRS 17"},{text:"How should a senior engineer handle PII in an insurance data warehouse storing policyholder health data?",options:["Store all health data in plain text in the fact table","Classify data by sensitivity, encrypt PII at rest and in transit, apply column-level masking, and enforce role-based access control","Delete health data after ingestion","Store health data only in Power BI"],correct:1,topic:"Insurance data governance — PII and health data"},{text:"An insurer's claims fact table has 800 million rows. Month-end queries are slow. What should a senior engineer implement?",options:["Add non-clustered indexes to all columns","Partition the fact table by claim month and implement columnstore indexes for analytical query acceleration","Switch from SQL Server to Excel","Increase Power BI refresh frequency"],correct:1,topic:"Insurance performance — partitioning and columnstore"},{text:"What is a loss development triangle in insurance data engineering?",options:["A Power BI visual for showing claims over time","A data structure showing how claims amounts for a given accident year develop and mature over subsequent reporting periods, used for IBNR estimation","A type of staging table","A SQL Server index type"],correct:1,topic:"Insurance domain — loss development triangle"},{text:"In an insurance Medallion architecture, what data belongs in the Gold layer?",options:["Raw claims files as received from brokers","Cleaned and validated claims and policy records","Aggregated loss ratios, IBNR estimates, and regulatory reporting datasets ready for actuarial and executive consumption","Power BI workspace credentials"],correct:2,topic:"Insurance Medallion architecture — Gold layer"},{text:"What is the purpose of a reconciliation control table in an insurance pipeline?",options:["To store Power BI report metadata","To record expected vs actual record counts and amounts at each pipeline stage, enabling automated detection of data discrepancies","To schedule ADF pipeline triggers","To encrypt sensitive policyholder data"],correct:1,topic:"Insurance pipeline — reconciliation control"},{text:"A senior engineer needs to build a pipeline merging daily claims data from 20 different broker systems. What is the best approach?",options:["Manually reformat each file before loading","Build a parameterised ADF pipeline with a schema mapping layer that normalises each broker format to a canonical schema before loading to the staging layer","Load all files as-is and let Power BI handle the differences","Use a single SQL stored procedure for all 20 formats"],correct:1,topic:"Insurance pipeline — multi-source schema normalisation"},{text:"What does a senior data engineer need to ensure when building a pipeline for actuarial reserving data?",options:["Speed is the only priority","Data completeness, accuracy, and auditability — actuarial reserves directly impact financial statements and regulatory solvency reporting, so every figure must be traceable and reconcilable","Data can be approximated — actuaries prefer speed over precision","Only the most recent month's data is needed"],correct:1,topic:"Insurance data quality — actuarial reserving"}]},mining:{junior:[{text:"A mining company has a production table. Which query finds the total tonnes mined per equipment?",options:["SELECT equipment_id, MAX(tonnes_mined) FROM production","SELECT equipment_id, SUM(tonnes_mined) FROM production GROUP BY equipment_id","SELECT equipment_id FROM production SUM(tonnes_mined)","SELECT SUM(tonnes_mined) FROM production WHERE equipment_id"],correct:1,topic:"SQL SUM and GROUP BY — mining"},{text:"What is a shift report in mining data?",options:["A weekly financial summary","A record of production, equipment usage, and incidents during a single work shift","A monthly safety audit","A daily stock market report"],correct:1,topic:"Mining domain — shift reporting"},{text:"A mining operation needs to find all shifts where tonnes_mined was below 500. Which SQL is correct?",options:["SELECT * FROM production WHERE tonnes_mined < 500","SELECT * FROM production HAVING tonnes_mined < 500","SELECT * FROM production FILTER tonnes_mined < 500","SELECT * FROM production BETWEEN tonnes_mined AND 500"],correct:0,topic:"SQL WHERE filtering — mining"},{text:"What does OEE stand for in mining operations data?",options:["Overall Equipment Effectiveness","Operational Energy Efficiency","Output Estimation Engine","Ore Extraction Evaluation"],correct:0,topic:"Mining domain — OEE"},{text:"Which Power BI chart best shows daily tonnes mined over a 30-day period?",options:["Pie chart","Scatter chart","Line chart — shows trends over time","Treemap"],correct:2,topic:"Power BI — mining production trend"},{text:"What type of data does a conveyor belt sensor typically generate in a mining environment?",options:["Customer purchase records","Time-series readings of speed, load, temperature, and fault codes at regular intervals","Employee payroll data","Financial budget allocations"],correct:1,topic:"Mining domain — sensor/IoT data"},{text:"In mining data, what is a stope?",options:["A type of conveyor belt","An underground excavation area where ore is extracted","A type of SQL stored procedure","A surface dump site for waste rock"],correct:1,topic:"Mining domain — stope"},{text:"How would you calculate the average tonnes mined per shift for each mine section?",options:["SELECT section_id, MAX(tonnes_mined) FROM production GROUP BY section_id","SELECT section_id, AVG(tonnes_mined) FROM production GROUP BY section_id","SELECT section_id FROM production AVG(tonnes_mined)","SELECT AVG(tonnes_mined) FROM production WHERE section_id"],correct:1,topic:"SQL AVG and GROUP BY — mining"},{text:"What does a downtime record in mining data typically capture?",options:["The number of workers on shift","Equipment ID, start time, end time, and reason for equipment being unavailable","Daily gold prices","Quarterly financial results"],correct:1,topic:"Mining domain — equipment downtime"},{text:"A Power BI dashboard shows production output by mine section. Which chart type is most appropriate?",options:["Line chart","Pie chart","Bar chart — compares values across categories","Scatter chart"],correct:2,topic:"Power BI — mining section comparison"}],intermediate:[{text:"A mine needs to calculate a 7-day rolling average of daily tonnes mined. Which SQL approach is correct?",options:["A basic GROUP BY with AVG","AVG(tonnes_mined) OVER(ORDER BY production_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)","A subquery with MAX()","A UNION ALL of 7 daily queries"],correct:1,topic:"SQL window functions — rolling average mining"},{text:"In a mining data warehouse, what does an equipment dimension typically contain?",options:["All production tonnage records","Equipment attributes: equipment ID, type, model, purchase date, location, maintenance schedule","Daily sensor readings","Shift worker names only"],correct:1,topic:"Mining data warehouse — equipment dimension"},{text:"What is a SCADA system in mining and why is it relevant to data engineering?",options:["A South African regulatory authority","A Supervisory Control and Data Acquisition system that generates real-time sensor and operational data that data engineers must ingest and process","A type of SQL Server backup","A Power BI licensing tier"],correct:1,topic:"Mining domain — SCADA systems"},{text:"A mining ADF pipeline ingests hourly sensor data from 200 IoT devices. What is the best design?",options:["Load all sensor data in a single sequential pipeline","Use Azure IoT Hub or Event Hubs to buffer streaming data, then process with ADF or Azure Stream Analytics in micro-batches","Manually collect CSV files from each device daily","Use a single SQL stored procedure to process all 200 devices sequentially"],correct:1,topic:"Mining pipeline — IoT data ingestion"},{text:"What is ore grade in mining data and why does it matter for reporting?",options:["The physical size of ore rocks","The concentration of valuable mineral in ore — a key metric for determining profitability and reporting mine performance","The colour classification of ore samples","The distance ore travels from stope to processing plant"],correct:1,topic:"Mining domain — ore grade"},{text:"In a mining data model, how would you best track equipment maintenance history over time?",options:["Overwrite the equipment record each time maintenance occurs","Use SCD Type 2 to add a new row with each maintenance event, preserving the full history of equipment condition changes","Delete old maintenance records to save space","Store maintenance data only in Excel"],correct:1,topic:"Mining data modeling — SCD Type 2 for equipment"},{text:"A mine's Power BI dashboard needs to show OEE broken down by equipment type and shift. Which visual is most effective?",options:["A pie chart showing total OEE","A line chart with one line per equipment type showing OEE % over shifts","A single KPI card","A scatter chart of all data points"],correct:1,topic:"Power BI — OEE dashboard design"},{text:"What is a geospatial data layer in mining data engineering?",options:["A type of SQL Server index","Data that includes geographic coordinates mapping ore bodies, stopes, infrastructure, and surface features — used for spatial analysis of production and risk","A Power BI background image","A type of ADF trigger"],correct:1,topic:"Mining domain — geospatial data"},{text:"A mining company needs to reconcile plant-measured tonnes against shaft-measured tonnes. Why is this reconciliation critical?",options:["It is not critical — approximate figures are sufficient","Discrepancies indicate ore losses, theft, or measurement errors that directly affect financial and regulatory reporting","It only matters for annual audits","It is only relevant for surface mining operations"],correct:1,topic:"Mining data quality — mass balance reconciliation"},{text:"What is the difference between a planned maintenance shutdown and an unplanned breakdown in mining data modeling?",options:["They are the same","Planned shutdowns are scheduled in advance; unplanned breakdowns are unexpected failures — they must be modeled separately as they have different impacts on OEE and cost reporting","Only unplanned breakdowns need to be recorded","Planned shutdowns are not relevant to data engineering"],correct:1,topic:"Mining data modeling — downtime classification"}],senior:[{text:"A gold mine needs a real-time production monitoring system. What architecture should a senior data engineer design?",options:["Nightly batch ETL from flat CSV files","Azure IoT Hub ingesting sensor streams, processed by Azure Stream Analytics for real-time aggregations, with results written to Azure SQL and visualised in Power BI with auto-refresh","A scheduled Power BI refresh every 4 hours","A SQL Server trigger on the production table"],correct:1,topic:"Mining architecture — real-time production monitoring"},{text:"What is mass balance reconciliation at a senior level in mining data engineering?",options:["A basic row count check between source and target tables","A systematic process of comparing measured tonnes and grades at each point in the value chain to detect losses, variances, and ensure financial accuracy","A Power BI report comparing monthly budgets","A SQL query counting production records"],correct:1,topic:"Mining data quality — senior mass balance"},{text:"A mine's predictive maintenance system needs to use historical sensor data to predict equipment failures. What data architecture supports this?",options:["Store only the most recent sensor reading per device","Store full time-series sensor history in a data lake (Bronze layer), engineer features in the Silver layer, and serve aggregated model-ready datasets from the Gold layer","Use Power BI to analyse sensor data directly","Store sensor data only in Excel for the maintenance team"],correct:1,topic:"Mining architecture — predictive maintenance data platform"},{text:"What is a digital twin in the context of mining data engineering?",options:["A backup copy of the production database","A virtual real-time model of a physical mining asset fed by live sensor data, used to simulate, monitor, and optimise operations","A type of SQL Server replication","A Power BI dashboard template"],correct:1,topic:"Mining domain — digital twin"},{text:"A senior engineer is building a mining data warehouse that must support regulatory reporting under SAMREC. What does this require?",options:["Faster Power BI dashboards","Rigorous data governance ensuring mineral resource and reserve estimates are accurate, traceable, and reported under a competent person framework with full audit trail","More Azure storage capacity","Automated SQL query optimization"],correct:1,topic:"Mining regulation — SAMREC reporting"},{text:"A mine's data lake receives sensor data from 500 IoT devices generating 1 million readings per hour. What storage and processing strategy should a senior engineer implement?",options:["Load all raw readings into a single SQL Server table","Use Azure Data Lake Storage Gen2 with partitioning by device and date, process with Azure Databricks using Delta Lake for ACID compliance and time travel","Store all data in CSV files on a network drive","Use Power BI dataflows to process all sensor data"],correct:1,topic:"Mining data platform — IoT at scale with Delta Lake"},{text:"What is the role of a geospatial database like PostGIS or Azure Maps in a mining data platform?",options:["To store employee HR records","To store and query geographic data: ore body locations, blast zones, infrastructure maps, and environmental monitoring points — enabling spatial analysis of production and risk","To manage Power BI workspace permissions","To schedule ADF pipeline runs"],correct:1,topic:"Mining data platform — geospatial databases"},{text:"A mine's nightly production pipeline takes 10 hours and the SLA is 7 hours. What should a senior engineer investigate first?",options:["Add more Power BI visuals","Profile the pipeline to identify bottlenecks: sequential activities that could run in parallel, unindexed SQL joins, or large unpartitioned tables causing full scans","Increase ADF trigger frequency","Archive all data older than 2 years immediately"],correct:1,topic:"Mining pipeline — SLA and performance tuning"},{text:"What is the purpose of a mine reconciliation dashboard at a senior reporting level?",options:["To show employee attendance","To provide management with a consolidated view of planned vs actual production, ore losses, grade variance, and recovery rates across the entire value chain","To display daily gold prices","To show IT infrastructure uptime"],correct:1,topic:"Mining reporting — reconciliation dashboard"},{text:"A senior engineer must ensure data from a mining operation in a remote area with intermittent connectivity reaches the central data warehouse reliably. What architecture handles this best?",options:["Wait for connectivity to be restored before any data is sent","Implement an edge computing layer (e.g. Azure IoT Edge) that buffers data locally during outages and synchronises to the cloud when connectivity is restored, with deduplication on arrival","Use a satellite phone to manually transfer data","Collect USB drives from site weekly"],correct:1,topic:"Mining architecture — edge computing for remote sites"}]}};
+
+const NEXT={junior:'intermediate',intermediate:'senior',senior:null};
+const NEXT_LABEL={junior:'Intermediate',intermediate:'Senior',senior:null};
+const INDUSTRY_LABELS={finance:'Finance',banking:'Banking',insurance:'Insurance',mining:'Mining'};
+const FEEDBACK={perfect:{title:"Perfect score",body:"You have completely nailed this level. You are ready to step up.",skills:["Try the next level assessment","Explore advanced tools in your industry","Study what senior engineers in your field do differently","Build a project applying what you know","Stay current with industry trends"]},high:{title:"Strong performance",body:"4 out of 5 — excellent. One gap to close but ready to challenge the next level.",skills:["Review the question you got wrong","Try the next level when ready","Explore tools used at the next level","Build a small project applying what you know","Talk to someone working at the next level"]},mid:{title:"Foundations present",body:"3 out of 5 — the basics are there but two areas need work before moving up.",skills:["Focus on the topics you got wrong above","Practice the core concepts daily","Build a small project in your industry","Retake this assessment after two weeks of focused study","Ask a senior colleague for guidance"]},low:{title:"Keep building",body:"Focus on the fundamentals consistently and you will get there.",skills:["Go back to basics on the topics you missed","Study one concept per day","Practice SQL daily — it is the foundation of everything","Find a mentor or study group in your industry","Retake the assessment once you have covered the basics"]}};
+
+let curLevel='',curIndustry='',curQ=0,curScore=0,answered=false,wrongTopics=[],userName='',userExp='',resultTier='',activeQs=[];
+
+function shuffle(a){return a.slice().sort(()=>Math.random()-0.5);}
+function getTier(s){return s===5?'perfect':s===4?'high':s===3?'mid':'low';}
+
+function goIndustry(){
+  const exp=document.getElementById('inp-exp').value;
+  const age=document.getElementById('inp-age').value;
+  if(!age||!exp){alert('Please enter your age and years of experience.');return;}
+  userName=document.getElementById('inp-name').value||'there';
+  userExp=exp;
+  document.getElementById('industry-greeting').textContent='Welcome'+(userName!=='there'?', '+userName:'')+'. With '+userExp+' year'+(userExp==1?'':'s')+' of experience, select your industry then choose your level.';
+  document.getElementById('level-section').style.display='none';
+  document.querySelectorAll('.ind-sel-card').forEach(c=>c.classList.remove('selected'));
+  show('screen-industry');
+}
+
+function selectIndustry(ind,el){
+  curIndustry=ind;
+  document.querySelectorAll('.ind-sel-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('level-heading').textContent='Choose your '+INDUSTRY_LABELS[ind]+' level';
+  document.getElementById('level-section').style.display='block';
+}
+
+function startQuiz(level){
+  if(!curIndustry){alert('Please select an industry first.');return;}
+  curLevel=level;curQ=0;curScore=0;wrongTopics=[];answered=false;
+  activeQs=shuffle(ALL_QS[curIndustry][level]).slice(0,5);
+  const b=document.getElementById('quiz-badge');
+  b.className='badge badge-'+curIndustry;
+  b.textContent=INDUSTRY_LABELS[curIndustry]+' — '+level.charAt(0).toUpperCase()+level.slice(1);
+  show('screen-quiz');renderQ();
+}
+
+function renderQ(){
+  const q=activeQs[curQ];
+  document.getElementById('q-num').textContent='Question '+(curQ+1)+' of 5';
+  document.getElementById('q-score-live').textContent='Score: '+curScore;
+  document.getElementById('prog-fill').style.width=(curQ/5*100)+'%';
+  document.getElementById('q-text').textContent=q.text;
+  const c=document.getElementById('q-options');c.innerHTML='';
+  q.options.forEach((o,i)=>{
+    const d=document.createElement('button');d.className='option';d.textContent=o;
+    d.onclick=()=>pickOpt(i);c.appendChild(d);
+  });
+  document.getElementById('next-btn').style.display='none';answered=false;
+}
+
+function pickOpt(idx){
+  if(answered)return;answered=true;
+  const q=activeQs[curQ];
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[idx].classList.add(idx===q.correct?'correct':'wrong');
+  if(idx!==q.correct){opts[q.correct].classList.add('correct');wrongTopics.push(q.topic);}
+  else curScore++;
+  document.getElementById('q-score-live').textContent='Score: '+curScore;
+  const nb=document.getElementById('next-btn');
+  nb.style.display='block';
+  nb.textContent=curQ<4?'Next question':'See my results';
+}
+
+function nextQ(){curQ++;if(curQ>=5)showResults();else renderQ();}
+
+function showResults(){
+  show('screen-results');
+  const pct=Math.round(curScore/5*100);
+  resultTier=getTier(curScore);
+  const arcColors={perfect:'#3B6D11',high:'#185FA5',mid:'#BA7517',low:'#A32D2D'};
+  const circ=2*Math.PI*38;
+  const arc=document.getElementById('score-arc');
+  arc.setAttribute('stroke-dasharray',(pct/100*circ).toFixed(1)+' '+circ.toFixed(1));
+  arc.setAttribute('stroke',arcColors[resultTier]);
+  document.getElementById('score-num').textContent=curScore+'/5';
+  const titles={perfect:'Perfect score!',high:'Strong result',mid:'Getting there',low:'Keep going'};
+  document.getElementById('score-title').textContent=titles[resultTier];
+  document.getElementById('score-subtitle').textContent=INDUSTRY_LABELS[curIndustry]+' — '+curLevel.charAt(0).toUpperCase()+curLevel.slice(1)+' level — '+pct+'% correct';
+  document.getElementById('stat-score').textContent=curScore+'/5';
+  document.getElementById('stat-pct').textContent=pct+'%';
+  document.getElementById('stat-level').textContent=curLevel.charAt(0).toUpperCase()+curLevel.slice(1);
+  const fb=FEEDBACK[resultTier];
+  const fbClasses={perfect:'feedback-pass',high:'feedback-pass',mid:'feedback-mid',low:'feedback-fail'};
+  document.getElementById('feedback-block').innerHTML='<div class="'+fbClasses[resultTier]+'"><h3>'+fb.title+'</h3><p>'+fb.body+'</p></div>';
+  const nlb=document.getElementById('next-level-block');
+  const nextLevel=NEXT[curLevel];
+  if((resultTier==='perfect'||resultTier==='high')&&nextLevel){
+    const msg=resultTier==='perfect'?'You aced this level — take the '+NEXT_LABEL[curLevel]+' assessment now.':'You scored '+curScore+'/5. Ready to challenge the '+NEXT_LABEL[curLevel]+' level.';
+    nlb.innerHTML='<div class="next-level-banner"><i class="ti ti-arrow-up-circle icon"></i><div><h3>Ready for '+NEXT_LABEL[curLevel]+'?</h3><p>'+msg+'</p><button class="btn-nl" onclick="startQuiz(\''+nextLevel+'\')">Try '+NEXT_LABEL[curLevel]+' assessment</button></div></div>';
+  } else if(!nextLevel&&(resultTier==='perfect'||resultTier==='high')){
+    nlb.innerHTML='<div class="next-level-banner"><i class="ti ti-trophy icon"></i><div><h3>Top of the ladder</h3><p>You have reached the highest level in '+INDUSTRY_LABELS[curIndustry]+' data engineering. You are ready to lead.</p></div></div>';
+  } else {nlb.innerHTML='';}
+  const sl=document.getElementById('skill-list');sl.innerHTML='';
+  const skills=(resultTier==='mid'||resultTier==='low')&&wrongTopics.length>0?wrongTopics.map(t=>'Review: '+t).concat(fb.skills).slice(0,5):fb.skills.slice(0,5);
+  skills.forEach(s=>{const li=document.createElement('li');li.innerHTML='<span class="dot"></span>'+s;sl.appendChild(li);});
+  const pr=document.getElementById('print-rows');
+  const resultLabel={perfect:'Perfect score',high:'Strong pass',mid:'Needs work',low:'Not ready yet'};
+  const rows=[['Name',userName||'—'],['Industry',INDUSTRY_LABELS[curIndustry]],['Level assessed',curLevel.charAt(0).toUpperCase()+curLevel.slice(1)],['Score',curScore+' / 5'],['Result',resultLabel[resultTier]],['Date',new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'})]];
+  pr.innerHTML=rows.map(r=>'<div class="print-row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+}
+
+function askAdvice(){
+  const nextLevel=NEXT[curLevel];
+  let prompt='';
+  if(resultTier==='perfect'||resultTier==='high'){
+    prompt='I scored '+curScore+'/5 on the '+curLevel+' '+INDUSTRY_LABELS[curIndustry]+' data engineer assessment. '+(nextLevel?'I am about to try the '+nextLevel+' level — what should I focus on to prepare?':'I have reached senior level in '+INDUSTRY_LABELS[curIndustry]+' data engineering. What advanced areas should I focus on?');
+  } else {
+    prompt='I scored '+curScore+'/5 on the '+curLevel+' '+INDUSTRY_LABELS[curIndustry]+' data engineer assessment. I got these topics wrong: '+wrongTopics.join(', ')+'. Help me understand what I need to study to strengthen these areas.';
+  }
+  alert('Tip: Copy this and ask your AI assistant:\n\n'+prompt);
+}
+
+async function showTrends(){
+  show('screen-trends');
+  const tb=document.getElementById('trends-badge');
+  tb.className='badge badge-'+curIndustry;
+  tb.textContent=INDUSTRY_LABELS[curIndustry];
+  document.getElementById('trends-content').innerHTML='<div class="loading-pulse"><div class="pulse-dot"></div><div class="pulse-dot"></div><div class="pulse-dot"></div><span>Fetching current trends...</span></div>';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:'List the top 6 trending tools and skills for '+INDUSTRY_LABELS[curIndustry]+' data engineers in 2025/2026. For each, give a short name (4 words max) and one sentence explaining why it matters in the '+INDUSTRY_LABELS[curIndustry]+' industry specifically. Format as JSON array: [{"tool":"...","why":"...","level":"junior|intermediate|senior"}]. Return only valid JSON, no markdown.'}]})});
+    const data=await res.json();
+    const text=data.content.map(i=>i.text||'').join('');
+    const clean=text.replace(/```json|```/g,'').trim();
+    const items=JSON.parse(clean);
+    document.getElementById('trends-content').innerHTML=items.map(it=>`<div class="trend-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><h4>${it.tool}</h4><span class="badge badge-${it.level}" style="margin:0;font-size:11px">${it.level}</span></div><p>${it.why}</p></div>`).join('');
+  }catch(e){
+    document.getElementById('trends-content').innerHTML='<div class="trend-item"><h4>Trends unavailable</h4><p>Check your internet connection and try again.</p></div>';
+  }
+}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+</script>
+</body>
+</html>
